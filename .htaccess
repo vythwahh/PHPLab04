@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Chặn truy cập trực tiếp vào mã nguồn, cấu hình và database
+RewriteRule ^(app|config|database|tests|sample-images)(/|$) - [F,L]
+
+# Chuyển mọi request còn lại vào public/
+RewriteCond %{REQUEST_URI} !/public/
+RewriteRule ^(.*)$ public/$1 [L]
