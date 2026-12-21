@@ -1,5 +1,6 @@
 <?php
 $me = Auth::user();
+$cartCount = (new Cart())->count();
 ?>
 <!doctype html>
 <html lang="vi">
@@ -15,6 +16,10 @@ $me = Auth::user();
     <a class="brand" href="<?= e(url('/')) ?>">MiniShop <span class="tag">MVC</span></a>
     <nav class="nav">
       <a href="<?= e(url('/products')) ?>">Sản phẩm</a>
+      <a href="<?= e(url('/cart')) ?>">Giỏ hàng<?= $cartCount ? ' (' . $cartCount . ')' : '' ?></a>
+      <?php if ($me): ?>
+        <a href="<?= e(url('/orders')) ?>"><?= $me->isAdmin() ? 'Đơn hàng' : 'Đơn của tôi' ?></a>
+      <?php endif; ?>
       <?php if ($me?->isAdmin()): ?>
         <a href="<?= e(url('/products/create')) ?>">+ Thêm sản phẩm</a>
       <?php endif; ?>
